@@ -2,14 +2,18 @@
 Scripts for Icinga2-Zenduty integration
 
 ## Setup instructions 
-1. Install Icinga2 on your system. After this, add an integration on your zenduty account. Not the integration key automatically provided to you.
+1. Install Icinga2 on your system. Make sure Python 3 is installed (the script runs with `/usr/bin/env python3`). After this, add an Icinga2 integration on your Zenduty account and copy its **Webhook URL** from Integrations > Configure.
 2. Download the Zenduty-Icinga2  files by following the steps given below:
 ```
 cd /tmp
 git clone https://github.com/Zenduty/icinga-zenduty-script.git
 cd icinga-zenduty-script
 ```
-3. Open zenduty-icinga2.conf file and enter the integration key provided into the “key” field.
+3. Open zenduty-icinga2.conf file and paste the Webhook URL into the `pager` field. The URL already carries your region host and account, so use the one shown in your account:
+   - US: `https://events.zenduty.com/integration/<account>/icinga2/<key>/`
+   - EU: `https://events.imr.eu.xurrent.com/integration/<account>/icinga2/<key>/`
+
+   A bare integration key still works but always goes to the US region.
 4. Move the files into their respective folders inside /etc/icinga2/. The zenduty-icinga2.conffile must go to the conf.d folder (or the objects.d folder, whichever exists),
 ```
 mv zenduty-icinga2.conf /etc/icinga2/conf.d/
